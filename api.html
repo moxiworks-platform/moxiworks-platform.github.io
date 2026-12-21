@@ -251,7 +251,7 @@ Content-Type: application/x-www-form-urlencoded
 
 <p>The MoxiWorks Platform utilizes Cookie headers in order to propagate session data between requests. Each request is atomic and the session data is used atomically within the request. The session data itself is used to ensure that connection setup is as efficient as possible and to provide higher throughput to authorized users.</p>
 
-<p>If you fail to include session data in your request, you will notice a far lower number of allowed connections to the MoxiWorks Platform than is advertised in <a href="#rate-limiting">Rate Limiting</a>.</p>
+<p>Authenticated requests using valid Basic-auth credentials receive the full rate limit advertised in <a href="#rate-limiting">Rate Limiting</a>, with or without a session cookie. Including the session cookie on subsequent requests is still recommended — it reduces connection setup overhead and ensures the most efficient throughput.</p>
 
 <p>When you successfully connect to the MoxiWorks Platform, you will recieve a <code class="prettyprint">set-cookie</code> header. The name of the cookie will be <code class="prettyprint">_wms_svc_public_session</code>. You&rsquo;ll need to send this cookie name - value pair back to The MoxiWorks Platform in a <code class="prettyprint">Cookie</code> request header.</p>
 
